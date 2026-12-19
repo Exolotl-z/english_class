@@ -53,6 +53,15 @@
       overflow: hidden;
     }
 
+    /* Full-width balanced typography when embedded inside Slide 5's big stage phone */
+    body.embed-mode .app-shell {
+      max-width: 100%;
+    }
+    body.embed-mode .overlay h1 { font-size: 36px; }
+    body.embed-mode .overlay p { font-size: 15px; max-width: 92%; }
+    body.embed-mode .rule-box { max-width: 92%; font-size: 14px; padding: 14px 16px; gap: 11px; }
+    body.embed-mode .primary-cta { max-width: 92%; font-size: 16px; padding: 15px 20px; }
+
     @media (min-width: 500px) {
       body:not(.embed-mode) {
         display: flex;
