@@ -504,101 +504,104 @@
         <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-hairline pb-3">
           <div>
             <div class="font-mono text-xs uppercase tracking-widest text-crimson font-semibold mb-1">Historical Crisis · Part 2 · Hall of Fallen Champions</div>
-            <h2 class="font-serif text-2xl sm:text-[2rem] font-medium text-ink">Meet Our Greatest Antibiotic Bosses — And Who Beat Them</h2>
+            <h2 class="font-serif text-2xl sm:text-[1.95rem] font-medium text-ink">Meet Our Greatest Antibiotic Bosses — Guess How Long They Lasted</h2>
           </div>
-          <div class="font-mono text-xs text-slateMuted mt-1 sm:mt-0">Click any drug card to inspect its Battle Record</div>
+          <div class="flex items-center gap-2 mt-1.5 sm:mt-0">
+            <button onclick="revealAllBosses()" class="px-2.5 py-1 rounded-md bg-ink hover:bg-gray-800 text-white font-mono text-[0.68rem] font-medium transition">Reveal All</button>
+            <button onclick="resetAllBosses()" class="px-2.5 py-1 rounded-md bg-white hover:bg-gray-50 border border-hairline text-slateMuted font-mono text-[0.68rem] font-medium transition">Reset</button>
+          </div>
         </div>
 
-        <!-- 4 RPG-Style Editorial Drug Boss Cards -->
+        <!-- 4 RPG-Style Editorial Drug Boss Cards (Click each to reveal undefeated streak!) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <!-- BOSS 1: PENICILLIN -->
-          <div class="boss-card editorial-card rounded-xl overflow-hidden flex flex-col" onclick="selectBoss(0, this)">
+          <div id="bossCard-0" class="boss-card editorial-card rounded-xl overflow-hidden flex flex-col" onclick="selectBoss(0, this)">
             <div class="relative h-44 bg-[#F5F4EF] overflow-hidden border-b border-hairline flex items-center justify-center p-1.5">
               <img src="assets/drug_penicillin.jpg" alt="Penicillin vintage vial" class="w-full h-full object-contain" />
-              <span class="absolute top-2.5 left-2.5 font-mono text-[0.65rem] font-bold uppercase px-2 py-0.5 rounded bg-ink/85 text-white">1943 · OG Legend</span>
+              <span id="bossTag-0" class="absolute top-2.5 left-2.5 font-mono text-[0.65rem] font-bold uppercase px-2 py-0.5 rounded bg-ink/85 text-white transition-colors">1943 · OG Legend</span>
             </div>
             <div class="p-3.5 flex-1 flex flex-col justify-between">
               <div>
-                <div class="flex items-baseline justify-between">
+                <div class="flex items-baseline justify-between gap-2">
                   <h3 class="font-serif text-lg font-semibold text-ink">Penicillin</h3>
-                  <span class="font-mono text-xs font-bold text-amberData">4-Yr Streak</span>
+                  <span id="bossStreak-0" class="font-mono text-[0.7rem] font-bold px-2 py-0.5 rounded bg-alabaster border border-hairline text-slateMuted">🔒 ??? Yrs</span>
                 </div>
-                <p class="text-[0.75rem] text-slateMuted mt-1 leading-snug">Fleming’s moldy miracle saved millions. Bacteria read the patch notes in 4 years.</p>
+                <p id="bossDesc-0" class="text-[0.75rem] text-slateMuted mt-1 leading-snug">Fleming’s moldy miracle saved millions in WWII. Click to reveal how long it lasted!</p>
               </div>
               <div class="mt-3">
                 <div class="flex justify-between font-mono text-[0.65rem] text-slateMuted mb-1">
-                  <span>DEFENSE HP</span><span class="text-crimson font-semibold">BREACHED 1947</span>
+                  <span>DEFENSE HP</span><span id="bossStatus-0" class="text-tealMed font-semibold">CLICK TO REVEAL</span>
                 </div>
-                <div class="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden"><div class="h-full bg-crimson" style="width: 18%"></div></div>
+                <div class="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden"><div id="bossHp-0" class="h-full bg-tealMed transition-all duration-700" style="width: 100%"></div></div>
               </div>
             </div>
           </div>
 
           <!-- BOSS 2: METHICILLIN -->
-          <div class="boss-card editorial-card rounded-xl overflow-hidden flex flex-col" onclick="selectBoss(1, this)">
+          <div id="bossCard-1" class="boss-card editorial-card rounded-xl overflow-hidden flex flex-col" onclick="selectBoss(1, this)">
             <div class="relative h-44 bg-[#F5F4EF] overflow-hidden border-b border-hairline flex items-center justify-center p-1.5">
               <img src="assets/drug_methicillin.jpg" alt="Methicillin clinical ampoule" class="w-full h-full object-contain" />
-              <span class="absolute top-2.5 left-2.5 font-mono text-[0.65rem] font-bold uppercase px-2 py-0.5 rounded bg-crimson text-white">1960 · Speedrun Victim</span>
+              <span id="bossTag-1" class="absolute top-2.5 left-2.5 font-mono text-[0.65rem] font-bold uppercase px-2 py-0.5 rounded bg-ink/85 text-white transition-colors">1960 · Staph Counter</span>
             </div>
             <div class="p-3.5 flex-1 flex flex-col justify-between">
               <div>
-                <div class="flex items-baseline justify-between">
+                <div class="flex items-baseline justify-between gap-2">
                   <h3 class="font-serif text-lg font-semibold text-ink">Methicillin</h3>
-                  <span class="font-mono text-xs font-bold text-crimson">1-Yr Streak 💀</span>
+                  <span id="bossStreak-1" class="font-mono text-[0.7rem] font-bold px-2 py-0.5 rounded bg-alabaster border border-hairline text-slateMuted">🔒 ??? Yrs</span>
                 </div>
-                <p class="text-[0.75rem] text-slateMuted mt-1 leading-snug">Built specifically to beat Staph. <strong>MRSA</strong> showed up before the ink dried.</p>
+                <p id="bossDesc-1" class="text-[0.75rem] text-slateMuted mt-1 leading-snug">Engineered specifically to crush Penicillin-resistant Staph. How long did it survive?</p>
               </div>
               <div class="mt-3">
                 <div class="flex justify-between font-mono text-[0.65rem] text-slateMuted mb-1">
-                  <span>DEFENSE HP</span><span class="text-crimson font-semibold">KO’D 1961 (MRSA)</span>
+                  <span>DEFENSE HP</span><span id="bossStatus-1" class="text-tealMed font-semibold">CLICK TO REVEAL</span>
                 </div>
-                <div class="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden"><div class="h-full bg-crimson" style="width: 6%"></div></div>
+                <div class="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden"><div id="bossHp-1" class="h-full bg-tealMed transition-all duration-700" style="width: 100%"></div></div>
               </div>
             </div>
           </div>
 
-          <!-- BOSS 3: VANCOMYCIN (30-YEAR UNDEFEATED CHAMPION!) -->
-          <div class="boss-card selected-boss editorial-card rounded-xl overflow-hidden flex flex-col" onclick="selectBoss(2, this)">
+          <!-- BOSS 3: VANCOMYCIN -->
+          <div id="bossCard-2" class="boss-card editorial-card rounded-xl overflow-hidden flex flex-col" onclick="selectBoss(2, this)">
             <div class="relative h-44 bg-[#F5F4EF] overflow-hidden border-b border-hairline flex items-center justify-center p-1.5">
               <img src="assets/drug_vancomycin.jpg" alt="Vancomycin heavyweight IV bottle" class="w-full h-full object-contain" />
-              <span class="absolute top-2.5 left-2.5 font-mono text-[0.65rem] font-bold uppercase px-2 py-0.5 rounded bg-tealMed text-white">🏆 30-Yr Heavyweight Boss</span>
+              <span id="bossTag-2" class="absolute top-2.5 left-2.5 font-mono text-[0.65rem] font-bold uppercase px-2 py-0.5 rounded bg-ink/85 text-white transition-colors">1958 · Heavyweight Boss</span>
             </div>
             <div class="p-3.5 flex-1 flex flex-col justify-between">
               <div>
-                <div class="flex items-baseline justify-between">
+                <div class="flex items-baseline justify-between gap-2">
                   <h3 class="font-serif text-lg font-semibold text-ink">Vancomycin</h3>
-                  <span class="font-mono text-xs font-bold text-tealMed">30-Yr Streak!</span>
+                  <span id="bossStreak-2" class="font-mono text-[0.7rem] font-bold px-2 py-0.5 rounded bg-alabaster border border-hairline text-slateMuted">🔒 ??? Yrs</span>
                 </div>
-                <p class="text-[0.75rem] text-slateMuted mt-1 leading-snug">Undisputed champion for 3 decades—zero rivals… until bacteria rewrote their cell wall.</p>
+                <p id="bossDesc-2" class="text-[0.75rem] text-slateMuted mt-1 leading-snug">Hospital heavyweight IV champion. Guess how many years it stayed undefeated!</p>
               </div>
               <div class="mt-3">
                 <div class="flex justify-between font-mono text-[0.65rem] text-slateMuted mb-1">
-                  <span>DEFENSE HP</span><span class="text-amberData font-semibold">VRE (1988)</span>
+                  <span>DEFENSE HP</span><span id="bossStatus-2" class="text-tealMed font-semibold">CLICK TO REVEAL</span>
                 </div>
-                <div class="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden"><div class="h-full bg-tealMed" style="width: 48%"></div></div>
+                <div class="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden"><div id="bossHp-2" class="h-full bg-tealMed transition-all duration-700" style="width: 100%"></div></div>
               </div>
             </div>
           </div>
 
-          <!-- BOSS 4: COLISTIN (LAST RESORT GLASS CANNON) -->
-          <div class="boss-card editorial-card rounded-xl overflow-hidden flex flex-col" onclick="selectBoss(3, this)">
+          <!-- BOSS 4: COLISTIN -->
+          <div id="bossCard-3" class="boss-card editorial-card rounded-xl overflow-hidden flex flex-col" onclick="selectBoss(3, this)">
             <div class="relative h-44 bg-[#F5F4EF] overflow-hidden border-b border-hairline flex items-center justify-center p-1.5">
               <img src="assets/drug_colistin.jpg" alt="Colistin emergency last-resort vial" class="w-full h-full object-contain" />
-              <span class="absolute top-2.5 left-2.5 font-mono text-[0.65rem] font-bold uppercase px-2 py-0.5 rounded bg-amberData text-white">☢️ Last-Resort Final Boss</span>
+              <span id="bossTag-3" class="absolute top-2.5 left-2.5 font-mono text-[0.65rem] font-bold uppercase px-2 py-0.5 rounded bg-ink/85 text-white transition-colors">1947 · Last-Resort Vault</span>
             </div>
             <div class="p-3.5 flex-1 flex flex-col justify-between">
               <div>
-                <div class="flex items-baseline justify-between">
+                <div class="flex items-baseline justify-between gap-2">
                   <h3 class="font-serif text-lg font-semibold text-ink">Colistin</h3>
-                  <span class="font-mono text-xs font-bold text-crimson">MCR-1 Alert</span>
+                  <span id="bossStreak-3" class="font-mono text-[0.7rem] font-bold px-2 py-0.5 rounded bg-alabaster border border-hairline text-slateMuted">🔒 ??? Status</span>
                 </div>
-                <p class="text-[0.75rem] text-slateMuted mt-1 leading-snug">Pulled out of retirement despite kidney toxicity. Now bacteria AirDrop its cheat code.</p>
+                <p id="bossDesc-3" class="text-[0.75rem] text-slateMuted mt-1 leading-snug">Shelved for kidney toxicity, pulled out of retirement as our final defense. Still safe?</p>
               </div>
               <div class="mt-3">
                 <div class="flex justify-between font-mono text-[0.65rem] text-slateMuted mb-1">
-                  <span>LAST LINE HP</span><span class="text-crimson font-semibold">CRACKED 2015</span>
+                  <span>LAST LINE HP</span><span id="bossStatus-3" class="text-tealMed font-semibold">CLICK TO REVEAL</span>
                 </div>
-                <div class="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden"><div class="h-full bg-crimson" style="width: 14%"></div></div>
+                <div class="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden"><div id="bossHp-3" class="h-full bg-tealMed transition-all duration-700" style="width: 100%"></div></div>
               </div>
             </div>
           </div>
@@ -607,18 +610,18 @@
         <!-- Dynamic Boss Battle Lore Bar -->
         <div class="editorial-card rounded-xl px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white">
           <div class="flex items-start gap-3">
-            <span id="bossBadgeIcon" class="text-2xl leading-none mt-0.5">🏆</span>
+            <span id="bossBadgeIcon" class="text-2xl leading-none mt-0.5">🎯</span>
             <div>
               <div class="flex items-center gap-2">
-                <span id="bossSpotlightTitle" class="font-mono text-xs font-bold uppercase tracking-wider text-tealMed">Vancomycin · Undefeated for 30 Years (1958–1988)</span>
+                <span id="bossSpotlightTitle" class="font-mono text-xs font-bold uppercase tracking-wider text-ink">Battle Record Locked · Click Any Antibiotic Card Above</span>
               </div>
-              <p id="bossSpotlightLore" class="text-xs sm:text-sm text-ink mt-0.5 leading-snug">
-                Dubbed “Mississippi Mud” in the 1950s, Vancomycin was our untouchable heavyweight boss for 30 straight years—until Vancomycin-Resistant Enterococci (VRE) swapped a single amino acid in their armor.
+              <p id="bossSpotlightLore" class="text-xs sm:text-sm text-slateMuted mt-0.5 leading-snug">
+                Ask the audience to guess how many years each champion survived before bacteria broke through—then click a card to reveal its streak and HP drop!
               </p>
             </div>
           </div>
-          <div id="bossNemesisTag" class="font-mono text-[0.72rem] font-semibold px-3 py-1.5 rounded-lg bg-crimsonSoft text-crimson border border-crimson/20 whitespace-nowrap self-start sm:self-center">
-            Nemesis: VRE (1988)
+          <div id="bossNemesisTag" class="font-mono text-[0.72rem] font-semibold px-3 py-1.5 rounded-lg bg-alabaster text-slateMuted border border-hairline whitespace-nowrap self-start sm:self-center">
+            Nemesis: ???
           </div>
         </div>
       </div>
@@ -3712,38 +3715,150 @@
     const bossLoreData = [
       {
         icon: '🧪',
-        title: 'Penicillin · The OG Legend (1943–1947)',
+        tagBefore: '1943 · OG Legend',
+        tagAfter: '1943 · OG Legend',
+        tagBgAfter: 'bg-ink/85',
+        streakBefore: '🔒 ??? Yrs',
+        streakAfter: '4-Yr Streak',
+        streakClsAfter: 'font-mono text-xs font-bold px-2 py-0.5 rounded bg-amberSoft text-amberData',
+        descBefore: 'Fleming’s moldy miracle saved millions in WWII. Click to reveal how long it lasted!',
+        descAfter: 'Fleming’s moldy miracle saved millions. Bacteria read the patch notes in <strong>4 years</strong>.',
+        statusAfter: 'BREACHED 1947',
+        statusClsAfter: 'text-crimson font-semibold',
+        hpAfter: '18%',
+        hpBgAfter: 'bg-crimson',
+        title: 'Penicillin · Undefeated for 4 Years (1943–1947)',
         lore: 'Discovered by accident on Fleming’s moldy dish and mass-produced just in time for WWII—it cut battlefield wound mortality dramatically. Yet Penicillin-resistant Staph emerged just 4 years after mass rollout.',
         nemesis: 'Nemesis: Penicillinase (1947)'
       },
       {
         icon: '💀',
+        tagBefore: '1960 · Staph Counter',
+        tagAfter: '1960 · Speedrun Victim',
+        tagBgAfter: 'bg-crimson',
+        streakBefore: '🔒 ??? Yrs',
+        streakAfter: '1-Yr Streak 💀',
+        streakClsAfter: 'font-mono text-xs font-bold px-2 py-0.5 rounded bg-crimsonSoft text-crimson',
+        descBefore: 'Engineered specifically to crush Penicillin-resistant Staph. How long did it survive?',
+        descAfter: 'Built specifically to beat Staph. <strong>MRSA</strong> showed up in <strong>1 year</strong>—before the ink dried.',
+        statusAfter: 'KO’D 1961 (MRSA)',
+        statusClsAfter: 'text-crimson font-semibold',
+        hpAfter: '6%',
+        hpBgAfter: 'bg-crimson',
         title: 'Methicillin · The 1-Year Speedrun Victim (1960–1961)',
         lore: 'Engineered specifically to outsmart Penicillin-resistant Staph. Bacteria took that personally: Methicillin-Resistant Staphylococcus aureus (MRSA) appeared in British clinics barely 12 months later.',
         nemesis: 'Nemesis: MRSA (1961)'
       },
       {
         icon: '🏆',
+        tagBefore: '1958 · Heavyweight Boss',
+        tagAfter: '🏆 30-Yr Heavyweight Boss',
+        tagBgAfter: 'bg-tealMed',
+        streakBefore: '🔒 ??? Yrs',
+        streakAfter: '30-Yr Streak!',
+        streakClsAfter: 'font-mono text-xs font-bold px-2 py-0.5 rounded bg-tealSoft text-tealMed',
+        descBefore: 'Hospital heavyweight IV champion. Guess how many years it stayed undefeated!',
+        descAfter: 'Undisputed champion for <strong>30 straight years</strong>—until bacteria rewrote their cell wall.',
+        statusAfter: 'BREACHED 1988 (VRE)',
+        statusClsAfter: 'text-amberData font-semibold',
+        hpAfter: '48%',
+        hpBgAfter: 'bg-tealMed',
         title: 'Vancomycin · Undefeated for 30 Years (1958–1988)',
         lore: 'Dubbed “Mississippi Mud” in the 1950s, Vancomycin was our untouchable heavyweight boss for 30 straight years—until Vancomycin-Resistant Enterococci (VRE) swapped a single amino acid in their armor.',
         nemesis: 'Nemesis: VRE (1988)'
       },
       {
         icon: '☢️',
+        tagBefore: '1947 · Last-Resort Vault',
+        tagAfter: '☢️ Last-Resort Final Boss',
+        tagBgAfter: 'bg-amberData',
+        streakBefore: '🔒 ??? Status',
+        streakAfter: 'MCR-1 Alert',
+        streakClsAfter: 'font-mono text-xs font-bold px-2 py-0.5 rounded bg-crimsonSoft text-crimson',
+        descBefore: 'Shelved for kidney toxicity, pulled out of retirement as our final defense. Still safe?',
+        descAfter: 'Pulled out of retirement despite kidney toxicity—<strong>cracked in 2015</strong> via mobile plasmid.',
+        statusAfter: 'CRACKED 2015 (MCR-1)',
+        statusClsAfter: 'text-crimson font-semibold',
+        hpAfter: '14%',
+        hpBgAfter: 'bg-crimson',
         title: 'Colistin · Last-Resort Final Boss (1947 → Breached 2015)',
         lore: 'Shelved for decades because it is harsh on human kidneys, Colistin was pulled back as our final defense against pan-resistant superbugs. In 2015, scientists found mcr-1—a mobile plasmid gene that lets bacteria AirDrop Colistin immunity across species.',
         nemesis: 'Nemesis: MCR-1 Plasmid (2015)'
       }
     ];
 
+    function revealBossCard(idx) {
+      const d = bossLoreData[idx];
+      const tag = document.getElementById(`bossTag-${idx}`);
+      const streak = document.getElementById(`bossStreak-${idx}`);
+      const desc = document.getElementById(`bossDesc-${idx}`);
+      const status = document.getElementById(`bossStatus-${idx}`);
+      const hp = document.getElementById(`bossHp-${idx}`);
+
+      tag.textContent = d.tagAfter;
+      tag.className = `absolute top-2.5 left-2.5 font-mono text-[0.65rem] font-bold uppercase px-2 py-0.5 rounded ${d.tagBgAfter} text-white transition-colors`;
+      streak.textContent = d.streakAfter;
+      streak.className = d.streakClsAfter;
+      desc.innerHTML = d.descAfter;
+      status.textContent = d.statusAfter;
+      status.className = d.statusClsAfter;
+      hp.className = `h-full ${d.hpBgAfter} transition-all duration-700`;
+      hp.style.width = d.hpAfter;
+    }
+
     function selectBoss(idx, el) {
       document.querySelectorAll('.boss-card').forEach(c => c.classList.remove('selected-boss'));
       el.classList.add('selected-boss');
+      revealBossCard(idx);
+
       const d = bossLoreData[idx];
       document.getElementById('bossBadgeIcon').textContent = d.icon;
-      document.getElementById('bossSpotlightTitle').textContent = d.title;
-      document.getElementById('bossSpotlightLore').textContent = d.lore;
-      document.getElementById('bossNemesisTag').textContent = d.nemesis;
+      const tEl = document.getElementById('bossSpotlightTitle');
+      tEl.textContent = d.title;
+      tEl.className = 'font-mono text-xs font-bold uppercase tracking-wider ' + (idx === 2 ? 'text-tealMed' : 'text-crimson');
+      const lEl = document.getElementById('bossSpotlightLore');
+      lEl.textContent = d.lore;
+      lEl.className = 'text-xs sm:text-sm text-ink mt-0.5 leading-snug';
+      const nEl = document.getElementById('bossNemesisTag');
+      nEl.textContent = d.nemesis;
+      nEl.className = 'font-mono text-[0.72rem] font-semibold px-3 py-1.5 rounded-lg bg-crimsonSoft text-crimson border border-crimson/20 whitespace-nowrap self-start sm:self-center';
+    }
+
+    function revealAllBosses() {
+      for (let i = 0; i < 4; i++) revealBossCard(i);
+      selectBoss(2, document.getElementById('bossCard-2'));
+    }
+
+    function resetAllBosses() {
+      document.querySelectorAll('.boss-card').forEach(c => c.classList.remove('selected-boss'));
+      bossLoreData.forEach((d, idx) => {
+        const tag = document.getElementById(`bossTag-${idx}`);
+        const streak = document.getElementById(`bossStreak-${idx}`);
+        const desc = document.getElementById(`bossDesc-${idx}`);
+        const status = document.getElementById(`bossStatus-${idx}`);
+        const hp = document.getElementById(`bossHp-${idx}`);
+
+        tag.textContent = d.tagBefore;
+        tag.className = 'absolute top-2.5 left-2.5 font-mono text-[0.65rem] font-bold uppercase px-2 py-0.5 rounded bg-ink/85 text-white transition-colors';
+        streak.textContent = d.streakBefore;
+        streak.className = 'font-mono text-[0.7rem] font-bold px-2 py-0.5 rounded bg-alabaster border border-hairline text-slateMuted';
+        desc.textContent = d.descBefore;
+        status.textContent = 'CLICK TO REVEAL';
+        status.className = 'text-tealMed font-semibold';
+        hp.className = 'h-full bg-tealMed transition-all duration-700';
+        hp.style.width = '100%';
+      });
+
+      document.getElementById('bossBadgeIcon').textContent = '🎯';
+      const tEl = document.getElementById('bossSpotlightTitle');
+      tEl.textContent = 'Battle Record Locked · Click Any Antibiotic Card Above';
+      tEl.className = 'font-mono text-xs font-bold uppercase tracking-wider text-ink';
+      const lEl = document.getElementById('bossSpotlightLore');
+      lEl.textContent = 'Ask the audience to guess how many years each champion survived before bacteria broke through—then click a card to reveal its streak and HP drop!';
+      lEl.className = 'text-xs sm:text-sm text-slateMuted mt-0.5 leading-snug';
+      const nEl = document.getElementById('bossNemesisTag');
+      nEl.textContent = 'Nemesis: ???';
+      nEl.className = 'font-mono text-[0.72rem] font-semibold px-3 py-1.5 rounded-lg bg-alabaster text-slateMuted border border-hairline whitespace-nowrap self-start sm:self-center';
     }
 
     /* -----------------------------------------------------------
