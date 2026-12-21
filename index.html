@@ -1168,134 +1168,9 @@
     </section>
 
     <!-- ======================================================= -->
-    <!-- SLIDE 9: AMR MYTH BUSTERS (REPLACES BORING QUIZ!)       -->
-    <!-- ======================================================= -->
-    <section id="slide-9" class="slide">
-      <div class="max-w-[73rem] w-full flex flex-col gap-4">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-hairline pb-3">
-          <div>
-            <div class="font-mono text-xs uppercase tracking-widest text-crimson font-semibold mb-1">Spot the Trap · Rapid-Fire Show of Hands</div>
-            <h2 class="font-serif text-3xl sm:text-4xl font-medium text-ink">AMR Myth Busters: 4 Plot Twists You Didn’t Expect</h2>
-          </div>
-          <div class="flex items-center gap-2 mt-2 sm:mt-0">
-            <button onclick="revealAllMyths()" class="px-3 py-1.5 rounded-md bg-ink hover:bg-gray-800 text-white text-xs font-medium transition">
-              Reveal All Stamps
-            </button>
-            <button onclick="resetAllMyths()" class="px-3 py-1.5 rounded-md bg-white hover:bg-gray-50 border border-hairline text-xs font-medium text-slateMuted transition">
-              Reset
-            </button>
-          </div>
-        </div>
-
-        <p class="text-xs sm:text-sm text-slateMuted -mt-1">
-          Forget obvious textbook questions—raise your hand if you think each statement is <strong class="text-ink">TRUE</strong>, then click any card to stamp the verdict!
-        </p>
-
-        <!-- 2x2 Interactive Stamp Verdict Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <!-- MYTH 1: Antibacterial Soap -->
-          <div class="myth-card editorial-card rounded-xl p-5 flex flex-col justify-between min-h-[11.5rem]" onclick="toggleMyth(this)">
-            <div class="flex items-start justify-between gap-3">
-              <div class="flex items-center gap-2">
-                <span class="text-2xl">🧼</span>
-                <span class="font-mono text-[0.68rem] font-semibold uppercase tracking-wider text-slateMuted">Trap 01 · Everyday Habit</span>
-              </div>
-              <span class="stamp-badge font-mono text-xs font-extrabold uppercase px-2.5 py-1 rounded border-2 border-crimson text-crimson bg-crimsonSoft">
-                MYTH BUSTED!
-              </span>
-            </div>
-
-            <h3 class="font-serif text-xl sm:text-2xl font-medium text-ink leading-snug my-2.5">
-              “Washing hands with ‘Antibacterial’ soap every day protects you better than plain soap.”
-            </h3>
-
-            <div class="myth-hint font-mono text-[0.72rem] text-tealMed font-semibold">
-              👆 Click to stamp verdict &amp; reveal why
-            </div>
-            <div class="myth-answer hidden pt-2.5 border-t border-hairline text-xs sm:text-sm text-ink leading-relaxed">
-              <strong class="text-crimson">False!</strong> The FDA actually <em>banned</em> triclosan in consumer hand soaps. Plain soap + 20 seconds of water works just as well—without turning your sink into a superbug gym.
-            </div>
-          </div>
-
-          <!-- MYTH 2: "MY BODY" becomes resistant -->
-          <div class="myth-card editorial-card rounded-xl p-5 flex flex-col justify-between min-h-[11.5rem]" onclick="toggleMyth(this)">
-            <div class="flex items-start justify-between gap-3">
-              <div class="flex items-center gap-2">
-                <span class="text-2xl">🧍</span>
-                <span class="font-mono text-[0.68rem] font-semibold uppercase tracking-wider text-slateMuted">Trap 02 · Biology Plot Twist</span>
-              </div>
-              <span class="stamp-badge font-mono text-xs font-extrabold uppercase px-2.5 py-1 rounded border-2 border-crimson text-crimson bg-crimsonSoft">
-                PLOT TWIST!
-              </span>
-            </div>
-
-            <h3 class="font-serif text-xl sm:text-2xl font-medium text-ink leading-snug my-2.5">
-              “If I never take antibiotics myself, I’m safe—because my body won’t become resistant.”
-            </h3>
-
-            <div class="myth-hint font-mono text-[0.72rem] text-tealMed font-semibold">
-              👆 Click to stamp verdict &amp; reveal why
-            </div>
-            <div class="myth-answer hidden pt-2.5 border-t border-hairline text-xs sm:text-sm text-ink leading-relaxed">
-              <strong class="text-crimson">It’s NOT your body—it’s the bacteria!</strong> Even if you’ve never swallowed a single pill in your life, you can still catch someone else’s superbug on a subway handrail—or in your lunch.
-            </div>
-          </div>
-
-          <!-- MYTH 3: Hospitals are the #1 driver -->
-          <div class="myth-card editorial-card rounded-xl p-5 flex flex-col justify-between min-h-[11.5rem]" onclick="toggleMyth(this)">
-            <div class="flex items-start justify-between gap-3">
-              <div class="flex items-center gap-2">
-                <span class="text-2xl">🍗</span>
-                <span class="font-mono text-[0.68rem] font-semibold uppercase tracking-wider text-slateMuted">Trap 03 · Scale Check</span>
-              </div>
-              <span class="stamp-badge font-mono text-xs font-extrabold uppercase px-2.5 py-1 rounded border-2 border-amberData text-amberData bg-amberSoft">
-                ONLY 27%!
-              </span>
-            </div>
-
-            <h3 class="font-serif text-xl sm:text-2xl font-medium text-ink leading-snug my-2.5">
-              “Antibiotic resistance is mostly a hospital problem caused by doctors over-prescribing pills.”
-            </h3>
-
-            <div class="myth-hint font-mono text-[0.72rem] text-tealMed font-semibold">
-              👆 Click to stamp verdict &amp; reveal why
-            </div>
-            <div class="myth-answer hidden pt-2.5 border-t border-hairline text-xs sm:text-sm text-ink leading-relaxed">
-              <strong class="text-amberData">Only part of the story!</strong> Clinics account for ~27% of global use—nearly <strong>3 out of 4 doses</strong> go to farm animals. Fixing hospitals alone can’t plug a farm-sized leak.
-            </div>
-          </div>
-
-          <!-- MYTH 4: Sharing leftover pills with roommate -->
-          <div class="myth-card editorial-card rounded-xl p-5 flex flex-col justify-between min-h-[11.5rem]" onclick="toggleMyth(this)">
-            <div class="flex items-start justify-between gap-3">
-              <div class="flex items-center gap-2">
-                <span class="text-2xl">💊</span>
-                <span class="font-mono text-[0.68rem] font-semibold uppercase tracking-wider text-slateMuted">Trap 04 · Dorm Room Favor</span>
-              </div>
-              <span class="stamp-badge font-mono text-xs font-extrabold uppercase px-2.5 py-1 rounded border-2 border-crimson text-crimson bg-crimsonSoft">
-                SPEEDRUN!
-              </span>
-            </div>
-
-            <h3 class="font-serif text-xl sm:text-2xl font-medium text-ink leading-snug my-2.5">
-              “My roommate has the exact same sore throat I had last winter—sharing my leftover pills saves a clinic trip.”
-            </h3>
-
-            <div class="myth-hint font-mono text-[0.72rem] text-tealMed font-semibold">
-              👆 Click to stamp verdict &amp; reveal why
-            </div>
-            <div class="myth-answer hidden pt-2.5 border-t border-hairline text-xs sm:text-sm text-ink leading-relaxed">
-              <strong class="text-crimson">Real-life Superbug Tycoon!</strong> Most sore throats are viral, leftover doses are incomplete, and expired pills lose potency—giving bacteria a free training session.
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================= -->
     <!-- SLIDE 10: ACT II BRIDGE — OPENING THE BLACK BOX         -->
     <!-- ======================================================= -->
-    <section id="slide-10" class="slide">
+    <section id="slide-9" class="slide">
       <div class="max-w-[73rem] w-full flex flex-col gap-6">
         <div class="text-center max-w-3xl mx-auto">
           <div class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.22em] text-tealMed font-semibold mb-3 px-3 py-1 rounded-full bg-tealSoft border border-tealMed/20">
@@ -1305,7 +1180,7 @@
             Opening the Black Box: Why &amp; How?
           </h2>
           <p class="text-sm sm:text-base text-slateMuted leading-relaxed">
-            Those 4 everyday myths weren’t random accidents. Antimicrobial resistance is a <strong class="text-ink">two-part chain reaction</strong>: human systemic pressure fuels a ruthless microbial engineering engine.
+            From hospital wards to factory farms, this crisis isn’t an accident. Antimicrobial resistance is a <strong class="text-ink">two-part chain reaction</strong>: human systemic pressure fuels a ruthless microbial engineering engine.
           </p>
         </div>
 
@@ -1315,26 +1190,26 @@
           <div class="lg:col-span-5 editorial-card rounded-2xl p-5 space-y-3 bg-white">
             <div class="font-mono text-[0.72rem] font-bold uppercase tracking-widest text-amberData">Stage A · The 3 Human Pressures</div>
 
-            <button onclick="goToSlide(11)" class="w-full text-left p-3.5 rounded-xl bg-alabaster hover:bg-tealSoft/60 border border-hairline hover:border-tealMed transition flex items-start gap-3">
+            <button onclick="goToSlide(10)" class="w-full text-left p-3.5 rounded-xl bg-alabaster hover:bg-tealSoft/60 border border-hairline hover:border-tealMed transition flex items-start gap-3">
               <span class="text-2xl leading-none">🩺</span>
               <div>
-                <div class="font-semibold text-sm text-ink flex items-center gap-2">01. Clinical &amp; Medical Drivers <span class="font-mono text-[0.65rem] text-tealMed">Slide 11 →</span></div>
+                <div class="font-semibold text-sm text-ink flex items-center gap-2">01. Clinical &amp; Medical Drivers <span class="font-mono text-[0.65rem] text-tealMed">Slide 10 →</span></div>
                 <div class="text-xs text-slateMuted mt-0.5">10-minute visits vs. 72-hour lab tests, defensive prescribing &amp; OTC sales.</div>
               </div>
             </button>
 
-            <button onclick="goToSlide(12)" class="w-full text-left p-3.5 rounded-xl bg-alabaster hover:bg-amberSoft/80 border border-hairline hover:border-amberData transition flex items-start gap-3">
+            <button onclick="goToSlide(11)" class="w-full text-left p-3.5 rounded-xl bg-alabaster hover:bg-amberSoft/80 border border-hairline hover:border-amberData transition flex items-start gap-3">
               <span class="text-2xl leading-none">🚜</span>
               <div>
-                <div class="font-semibold text-sm text-ink flex items-center gap-2">02. Agricultural &amp; Environmental Spillover <span class="font-mono text-[0.65rem] text-amberData">Slide 12 →</span></div>
+                <div class="font-semibold text-sm text-ink flex items-center gap-2">02. Agricultural &amp; Environmental Spillover <span class="font-mono text-[0.65rem] text-amberData">Slide 11 →</span></div>
                 <div class="text-xs text-slateMuted mt-0.5">Sub-therapeutic growth dosing, 100k+ tonnes/yr &amp; river plasmid runoff.</div>
               </div>
             </button>
 
-            <button onclick="goToSlide(13)" class="w-full text-left p-3.5 rounded-xl bg-alabaster hover:bg-crimsonSoft/60 border border-hairline hover:border-crimson transition flex items-start gap-3">
+            <button onclick="goToSlide(12)" class="w-full text-left p-3.5 rounded-xl bg-alabaster hover:bg-crimsonSoft/60 border border-hairline hover:border-crimson transition flex items-start gap-3">
               <span class="text-2xl leading-none">🧠</span>
               <div>
-                <div class="font-semibold text-sm text-ink flex items-center gap-2">03. Public Cognition &amp; Behavioral Traps <span class="font-mono text-[0.65rem] text-crimson">Slide 13 →</span></div>
+                <div class="font-semibold text-sm text-ink flex items-center gap-2">03. Public Cognition &amp; Behavioral Traps <span class="font-mono text-[0.65rem] text-crimson">Slide 12 →</span></div>
                 <div class="text-xs text-slateMuted mt-0.5">WHO survey: 76% misunderstand who becomes resistant &amp; 64% treat viral colds.</div>
               </div>
             </button>
@@ -1350,26 +1225,26 @@
           <div class="lg:col-span-5 editorial-card rounded-2xl p-5 space-y-3 bg-white border-crimson/20">
             <div class="font-mono text-[0.72rem] font-bold uppercase tracking-widest text-crimson">Stage B · The Superbug Engine</div>
 
-            <button onclick="goToSlide(14)" class="w-full text-left p-3.5 rounded-xl bg-alabaster hover:bg-crimsonSoft/70 border border-hairline hover:border-crimson transition flex items-start gap-3">
+            <button onclick="goToSlide(13)" class="w-full text-left p-3.5 rounded-xl bg-alabaster hover:bg-crimsonSoft/70 border border-hairline hover:border-crimson transition flex items-start gap-3">
               <span class="text-2xl leading-none">🧬</span>
               <div>
-                <div class="font-semibold text-sm text-ink flex items-center gap-2">04. Genetic Cheat Codes <span class="font-mono text-[0.65rem] text-crimson">Slide 14 →</span></div>
+                <div class="font-semibold text-sm text-ink flex items-center gap-2">04. Genetic Cheat Codes <span class="font-mono text-[0.65rem] text-crimson">Slide 13 →</span></div>
                 <div class="text-xs text-slateMuted mt-0.5">Spontaneous DNA typos + Horizontal Gene Transfer (“Bacterial AirDrop”).</div>
               </div>
             </button>
 
-            <button onclick="goToSlide(15)" class="w-full text-left p-3.5 rounded-xl bg-alabaster hover:bg-crimsonSoft/70 border border-hairline hover:border-crimson transition flex items-start gap-3">
+            <button onclick="goToSlide(14)" class="w-full text-left p-3.5 rounded-xl bg-alabaster hover:bg-crimsonSoft/70 border border-hairline hover:border-crimson transition flex items-start gap-3">
               <span class="text-2xl leading-none">🛡️</span>
               <div>
-                <div class="font-semibold text-sm text-ink flex items-center gap-2">05. The 4 Molecular Weapons <span class="font-mono text-[0.65rem] text-crimson">Slide 15 →</span></div>
+                <div class="font-semibold text-sm text-ink flex items-center gap-2">05. The 4 Molecular Weapons <span class="font-mono text-[0.65rem] text-crimson">Slide 14 →</span></div>
                 <div class="text-xs text-slateMuted mt-0.5">Porin locks, efflux bouncers, molecular scissors &amp; modified drug targets.</div>
               </div>
             </button>
 
-            <button onclick="goToSlide(16)" class="w-full text-left p-3.5 rounded-xl bg-alabaster hover:bg-crimsonSoft/70 border border-hairline hover:border-crimson transition flex items-start gap-3">
+            <button onclick="goToSlide(15)" class="w-full text-left p-3.5 rounded-xl bg-alabaster hover:bg-crimsonSoft/70 border border-hairline hover:border-crimson transition flex items-start gap-3">
               <span class="text-2xl leading-none">🏰</span>
               <div>
-                <div class="font-semibold text-sm text-ink flex items-center gap-2">06. Biofilm Bunkers &amp; Co-Resistance <span class="font-mono text-[0.65rem] text-crimson">Slide 16 →</span></div>
+                <div class="font-semibold text-sm text-ink flex items-center gap-2">06. Biofilm Bunkers &amp; Co-Resistance <span class="font-mono text-[0.65rem] text-crimson">Slide 15 →</span></div>
                 <div class="text-xs text-slateMuted mt-0.5">Slime shields (1,000× tolerance) + “Buy-1-Get-5” multidrug plasmids.</div>
               </div>
             </button>
@@ -1381,7 +1256,7 @@
     <!-- ======================================================= -->
     <!-- SLIDE 11: DRIVER 1 — CLINICAL & MEDICAL DILEMMA         -->
     <!-- ======================================================= -->
-    <section id="slide-11" class="slide">
+    <section id="slide-10" class="slide">
       <div class="max-w-[73rem] w-full flex flex-col gap-3">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-hairline pb-3">
           <div>
@@ -1480,7 +1355,7 @@
     <!-- ======================================================= -->
     <!-- SLIDE 12: DRIVER 2 — AGRICULTURE & ENVIRONMENT          -->
     <!-- ======================================================= -->
-    <section id="slide-12" class="slide">
+    <section id="slide-11" class="slide">
       <div class="max-w-[73rem] w-full flex flex-col gap-4">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-hairline pb-3">
           <div>
@@ -1565,7 +1440,7 @@
     <!-- ======================================================= -->
     <!-- SLIDE 13: DRIVER 3 — PUBLIC COGNITION (WHO SURVEY)      -->
     <!-- ======================================================= -->
-    <section id="slide-13" class="slide">
+    <section id="slide-12" class="slide">
       <div class="max-w-[73rem] w-full flex flex-col gap-5">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-hairline pb-3">
           <div>
@@ -1638,7 +1513,7 @@
     <!-- ======================================================= -->
     <!-- SLIDE 14: MECHANISM 1 — GENETIC CHEAT CODES (LIVE SIM)  -->
     <!-- ======================================================= -->
-    <section id="slide-14" class="slide">
+    <section id="slide-13" class="slide">
       <div class="max-w-[73rem] w-full flex flex-col gap-4">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-hairline pb-3">
           <div>
@@ -1714,7 +1589,7 @@
     <!-- ======================================================= -->
     <!-- SLIDE 15: MECHANISM 2 — THE 4 MOLECULAR WEAPONS (SVG)   -->
     <!-- ======================================================= -->
-    <section id="slide-15" class="slide">
+    <section id="slide-14" class="slide">
       <div class="max-w-[73rem] w-full flex flex-col gap-4">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-hairline pb-3">
           <div>
@@ -1866,7 +1741,7 @@
     <!-- ======================================================= -->
     <!-- SLIDE 16: MECHANISM 3 — BIOFILM BUNKER & CO-RESISTANCE  -->
     <!-- ======================================================= -->
-    <section id="slide-16" class="slide">
+    <section id="slide-15" class="slide">
       <div class="max-w-[73rem] w-full flex flex-col gap-4">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-hairline pb-3">
           <div>
@@ -1956,7 +1831,7 @@
     <!-- ======================================================= -->
     <!-- SLIDE 17: UNIFIED GRAND FINALE — FLEMING & CAUSAL CHAIN -->
     <!-- ======================================================= -->
-    <section id="slide-17" class="slide">
+    <section id="slide-16" class="slide">
       <div class="max-w-[68rem] w-full flex flex-col gap-6">
         <!-- Complete 17-Slide Causal Loop Recap Ribbon -->
         <div class="w-full editorial-card rounded-xl px-4 py-3 bg-white grid grid-cols-1 sm:grid-cols-3 gap-3 items-center text-center sm:text-left">
@@ -2036,7 +1911,7 @@
     <!-- ======================================================= -->
 
     <!-- SLIDE 18 (PART 3 · 1/8): BURDEN & CLINICAL SHORT LIST -->
-    <section id="slide-18" class="slide">
+    <section id="slide-17" class="slide">
       <div class="max-w-[73rem] w-full flex flex-col gap-4">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-hairline pb-3">
           <div>
@@ -2123,7 +1998,7 @@
     </section>
 
     <!-- SLIDE 19 (PART 3 · 2/8): STEWARDSHIP WORKS — COCHRANE 221 STUDIES -->
-    <section id="slide-19" class="slide">
+    <section id="slide-18" class="slide">
       <div class="max-w-[73rem] w-full flex flex-col gap-4">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-hairline pb-3">
           <div>
@@ -2214,7 +2089,7 @@
     </section>
 
     <!-- SLIDE 20 (PART 3 · 3/8): ANTIMICROBIAL USE IN FOOD ANIMALS — TRENDS & BANS -->
-    <section id="slide-20" class="slide">
+    <section id="slide-19" class="slide">
       <div class="max-w-[73rem] w-full flex flex-col gap-4">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-hairline pb-3">
           <div>
@@ -2296,7 +2171,7 @@
     </section>
 
     <!-- SLIDE 21 (PART 3 · 4/8): BEYOND BANS — REGULATION & ALTERNATIVES -->
-    <section id="slide-21" class="slide">
+    <section id="slide-20" class="slide">
       <div class="max-w-[73rem] w-full flex flex-col gap-4">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-hairline pb-3">
           <div>
@@ -2386,7 +2261,7 @@
     </section>
 
     <!-- SLIDE 22 (PART 3 · 5/8): UNNECESSARY PRESCRIBING & 3 MISCONCEPTIONS -->
-    <section id="slide-22" class="slide">
+    <section id="slide-21" class="slide">
       <div class="max-w-[73rem] w-full flex flex-col gap-4">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-hairline pb-3">
           <div>
@@ -2445,7 +2320,7 @@
     </section>
 
     <!-- SLIDE 23 (PART 3 · 6/8): PUBLIC CAMPAIGNS — WHAT THE EVIDENCE SHOWS -->
-    <section id="slide-23" class="slide">
+    <section id="slide-22" class="slide">
       <div class="max-w-[73rem] w-full flex flex-col gap-4">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-hairline pb-3">
           <div>
@@ -2526,7 +2401,7 @@
     </section>
 
     <!-- SLIDE 24 (PART 3 · 7/8): SURVEILLANCE — RESISTANCE, CONSUMPTION & FEEDBACK -->
-    <section id="slide-24" class="slide">
+    <section id="slide-23" class="slide">
       <div class="max-w-[73rem] w-full flex flex-col gap-4">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-hairline pb-3">
           <div>
@@ -2591,7 +2466,7 @@
     </section>
 
     <!-- SLIDE 25 (PART 3 · 8/8): RAPID DIAGNOSTICS & SEWAGE SURVEILLANCE -->
-    <section id="slide-25" class="slide">
+    <section id="slide-24" class="slide">
       <div class="max-w-[73rem] w-full flex flex-col gap-4">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-hairline pb-3">
           <div>
@@ -2650,7 +2525,7 @@
     <!-- ======================================================= -->
 
     <!-- SLIDE 26 (PART 4 · 1/5): AI-DRIVEN ANTIBIOTIC DISCOVERY -->
-    <section id="slide-26" class="slide">
+    <section id="slide-25" class="slide">
       <div class="max-w-[73rem] w-full flex flex-col gap-4">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-hairline pb-3">
           <div>
@@ -2710,7 +2585,7 @@
     </section>
 
     <!-- SLIDE 27 (PART 4 · 2/5): BEYOND ANTIBIOTICS — ALTERNATIVE THERAPIES -->
-    <section id="slide-27" class="slide">
+    <section id="slide-26" class="slide">
       <div class="max-w-[73rem] w-full flex flex-col gap-3.5">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-hairline pb-2.5">
           <div>
@@ -2744,7 +2619,7 @@
     </section>
 
     <!-- SLIDE 28 (PART 4 · 3/5): ONE HEALTH — FROM TREATMENT TO PREVENTION -->
-    <section id="slide-28" class="slide">
+    <section id="slide-27" class="slide">
       <div class="max-w-[73rem] w-full flex flex-col gap-4">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-hairline pb-3">
           <div>
@@ -2799,7 +2674,7 @@
     </section>
 
     <!-- SLIDE 29 (PART 4 · 4/5): CONCLUSION — PROTECT ANTIBIOTICS -->
-    <section id="slide-29" class="slide">
+    <section id="slide-28" class="slide">
       <div class="max-w-[73rem] w-full flex flex-col gap-6">
         <div class="text-center max-w-3xl mx-auto">
           <div class="font-mono text-xs uppercase tracking-[0.22em] text-crimson font-semibold mb-2">Part 04 · The Way Forward</div>
@@ -2860,7 +2735,7 @@
     </section>
 
     <!-- SLIDE 30 (PART 4 · 5/5): THANK YOU & Q&A -->
-    <section id="slide-30" class="slide">
+    <section id="slide-29" class="slide">
       <div class="max-w-4xl w-full flex flex-col items-center text-center gap-6">
         <div class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.25em] text-crimson font-semibold px-3.5 py-1 rounded-full bg-crimsonSoft border border-crimson/20">
           The Antibiotic Crisis
@@ -2891,7 +2766,7 @@
   <footer id="presenterFooter" class="fixed bottom-0 left-0 right-0 z-30 bg-alabaster/95 backdrop-blur-sm border-t border-hairline">
     <div class="max-w-7xl mx-auto flex items-center justify-between px-5 py-2 gap-3">
       <div class="flex items-center gap-3 min-w-0">
-        <span id="slideCounter" class="font-mono text-xs font-semibold text-ink tabular-nums">01 / 30</span>
+        <span id="slideCounter" class="font-mono text-xs font-semibold text-ink tabular-nums">01 / 29</span>
         <span id="slideSubtitleHud" class="hidden lg:inline text-xs text-slateMuted truncate">Hero Cover (Part 1)</span>
       </div>
 
@@ -2899,9 +2774,9 @@
       <div class="hidden sm:flex items-center gap-2">
         <div class="inline-flex items-center rounded-md bg-white border border-hairline p-0.5 font-mono text-[0.65rem]">
           <button id="partTab-1" onclick="goToSlide(1)" class="px-2 py-0.5 rounded bg-crimson text-white font-bold transition">P1</button>
-          <button id="partTab-2" onclick="goToSlide(10)" class="px-2 py-0.5 rounded text-slateMuted hover:text-ink transition">P2</button>
-          <button id="partTab-3" onclick="goToSlide(18)" class="px-2 py-0.5 rounded text-slateMuted hover:text-ink transition">P3</button>
-          <button id="partTab-4" onclick="goToSlide(26)" class="px-2 py-0.5 rounded text-slateMuted hover:text-ink transition">P4</button>
+          <button id="partTab-2" onclick="goToSlide(9)" class="px-2 py-0.5 rounded text-slateMuted hover:text-ink transition">P2</button>
+          <button id="partTab-3" onclick="goToSlide(17)" class="px-2 py-0.5 rounded text-slateMuted hover:text-ink transition">P3</button>
+          <button id="partTab-4" onclick="goToSlide(25)" class="px-2 py-0.5 rounded text-slateMuted hover:text-ink transition">P4</button>
         </div>
         <div id="slideDots" class="hidden xl:flex items-center gap-1"></div>
       </div>
@@ -2953,7 +2828,7 @@
     /* -----------------------------------------------------------
        1. DECK NAVIGATION & SPEAKER NOTES (30 UNIFIED SLIDES · 4 PARTS)
     ----------------------------------------------------------- */
-    const totalSlides = 30;
+    const totalSlides = 29;
     let currentSlide = 1;
     const deckStartTime = Date.now();
 
@@ -3025,22 +2900,12 @@
         ]
       },
       {
-        subtitle: 'One Health Food Chain (Act I · 6:20–7:05)',
+        subtitle: 'One Health Food Chain (Act I · 6:20–7:15)',
         timing: 'Act I · 6:20 – 7:05 (45s)',
         prompt: 'Click stations 01 → 02 → 03 → 04 as red plasmid particles flow around the loop.',
         cues: [
           'Drop the waffle-chart surprise: "Most of us picture hospitals—yet ~73% of global antibiotics go to livestock, not humans."',
           'Trace the food chain: "Farms → manure runoff into soil & rivers → raw meat & produce on our plates → right back into hospital ICUs."'
-        ]
-      },
-      {
-        subtitle: 'AMR Myth Busters (Act I · 7:05–7:45)',
-        timing: 'Act I · 7:05 – 7:45 (40s)',
-        prompt: 'Do rapid-fire show of hands on Traps 1 & 2, then stamp-reveal and bridge straight into Part II!',
-        cues: [
-          'Trap 1 (Antibacterial soap): Ask who buys it—then stamp MYTH BUSTED! (FDA banned triclosan!).',
-          'Trap 2 ("My body becomes resistant"): Stamp PLOT TWIST! Emphasize why AMR is a shared public crisis.',
-          'Bridge to Act II: "Now that we’ve busted the myths, let’s open the black box: WHY do these failures happen across clinics, farms, and our brains—and HOW do bacteria biologically hack our drugs?"'
         ]
       },
       {
@@ -3251,7 +3116,7 @@
       const wrap = document.getElementById('slideDots');
       wrap.innerHTML = '';
       for (let i = 1; i <= totalSlides; i++) {
-        if (i === 10 || i === 18 || i === 26) {
+        if (i === 9 || i === 17 || i === 25) {
           const sep = document.createElement('span');
           sep.className = 'w-px h-2.5 bg-gray-300 mx-0.5';
           wrap.appendChild(sep);
@@ -3280,15 +3145,15 @@
       // Update 4-Part Header Pill & Footer Part Tabs
       const actEl = document.getElementById('actBadge');
       let activePart = 1;
-      if (currentSlide <= 9) {
+      if (currentSlide <= 8) {
         activePart = 1;
         actEl.textContent = 'PART 01 · CRISIS & SCALE';
         actEl.className = 'font-mono text-[0.68rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-crimsonSoft text-crimson border border-crimson/20 whitespace-nowrap';
-      } else if (currentSlide <= 17) {
+      } else if (currentSlide <= 16) {
         activePart = 2;
         actEl.textContent = 'PART 02 · CAUSES & MECHANISMS';
         actEl.className = 'font-mono text-[0.68rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-tealSoft text-tealMed border border-tealMed/25 whitespace-nowrap';
-      } else if (currentSlide <= 25) {
+      } else if (currentSlide <= 24) {
         activePart = 3;
         actEl.textContent = 'PART 03 · IMMEDIATE ACTIONS';
         actEl.className = 'font-mono text-[0.68rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-amberSoft text-amberData border border-amberData/25 whitespace-nowrap';
@@ -3308,9 +3173,9 @@
         const dot = document.getElementById(`dot-${i}`);
         if (dot) {
           let activeColor = 'bg-crimson w-3.5';
-          if (i >= 10 && i <= 17) activeColor = 'bg-tealMed w-3.5';
-          else if (i >= 18 && i <= 25) activeColor = 'bg-amberData w-3.5';
-          else if (i >= 26) activeColor = 'bg-ink w-3.5';
+          if (i >= 9 && i <= 16) activeColor = 'bg-tealMed w-3.5';
+          else if (i >= 17 && i <= 24) activeColor = 'bg-amberData w-3.5';
+          else if (i >= 25) activeColor = 'bg-ink w-3.5';
           dot.className = 'h-1.5 rounded-full transition-all duration-300 ' + (i === currentSlide ? activeColor : 'bg-gray-300 hover:bg-gray-400 w-1.5');
         }
       }
@@ -3321,13 +3186,13 @@
       if (currentSlide === 6) animateKpis();
       if (currentSlide === 7 && !slide7ChartsBuilt) { buildSlide7Charts(); slide7ChartsBuilt = true; }
       if (currentSlide === 8) animateWaffleEntrance();
-      if (currentSlide === 11 && !slide11ChartBuilt) { buildClinicalChart(); slide11ChartBuilt = true; }
-      if (currentSlide === 12 && !slide12ChartBuilt) { buildFarmChart(); slide12ChartBuilt = true; }
-      if (currentSlide === 13 && !slide13ChartBuilt) { buildWhoSurveyChart(); slide13ChartBuilt = true; }
-      if (currentSlide === 14) resizeGeneticsCanvas();
-      if (currentSlide === 17) updateLiveFinaleCounter();
-      if (currentSlide === 20 && !slide20ChartBuilt) { buildP3AnimalChart(); slide20ChartBuilt = true; }
-      if (currentSlide === 22 && !slide22ChartBuilt) { buildP3PrescribingChart(); slide22ChartBuilt = true; }
+      if (currentSlide === 10 && !slide11ChartBuilt) { buildClinicalChart(); slide11ChartBuilt = true; }
+      if (currentSlide === 11 && !slide12ChartBuilt) { buildFarmChart(); slide12ChartBuilt = true; }
+      if (currentSlide === 12 && !slide13ChartBuilt) { buildWhoSurveyChart(); slide13ChartBuilt = true; }
+      if (currentSlide === 13) resizeGeneticsCanvas();
+      if (currentSlide === 16) updateLiveFinaleCounter();
+      if (currentSlide === 19 && !slide20ChartBuilt) { buildP3AnimalChart(); slide20ChartBuilt = true; }
+      if (currentSlide === 21 && !slide22ChartBuilt) { buildP3PrescribingChart(); slide22ChartBuilt = true; }
     }
 
     function nextSlide() { goToSlide(currentSlide + 1); }
@@ -3386,7 +3251,7 @@
       requestAnimationFrame(() => {
         if (typeof initHeroPetri === 'function') initHeroPetri();
         if (currentSlide === 4 && typeof resizeSimCanvas === 'function') resizeSimCanvas();
-        if (currentSlide === 14 && typeof resizeGeneticsCanvas === 'function') resizeGeneticsCanvas();
+        if (currentSlide === 13 && typeof resizeGeneticsCanvas === 'function') resizeGeneticsCanvas();
       });
     }
     // Scaled safely on DOMContentLoaded & window.onload below
@@ -4375,7 +4240,7 @@
     ];
 
     function selectFarmMode(idx, el) {
-      document.querySelectorAll('#slide-12 .driver-pill').forEach(b => b.classList.remove('active-driver'));
+      document.querySelectorAll('#slide-11 .driver-pill').forEach(b => b.classList.remove('active-driver'));
       el.classList.add('active-driver');
       document.getElementById('farmModeTitle').textContent = farmModes[idx].title;
       document.getElementById('farmModeBody').textContent = farmModes[idx].body;
@@ -4525,7 +4390,7 @@
     }
 
     function animateGenetics() {
-      if (currentSlide === 14) {
+      if (currentSlide === 13) {
         const w = genCanvas.width, h = genCanvas.height;
         genTick = (genTick + 1) % 360;
         const p = genTick / 360; // 0..1 cycle
